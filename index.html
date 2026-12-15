@@ -272,8 +272,8 @@ button,input,select{font:inherit}
     <div id="vDone" class="done" hidden>
       <svg class="tick" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46"/><path d="M34 57l14 14 28-30"/></svg>
       <h3>നിങ്ങളുടെ രജിസ്ട്രേഷൻ പൂർത്തിയായിരിക്കുന്നു</h3>
-      <p>ഡിസംബർ 19 ശനിയാഴ്ച രാവിലെ 10 മണിക്ക്, സുല്ലമുസ്സലാം ആർട്സ് &amp; സയൻസ് കോളേജിൽ നടക്കുന്ന</p>
-      <div class="wel">അരീക്കോട് അറബിക് സെമിനാറിലേക്ക് സ്വാഗതം</div>
+      <p>ഡിസംബർ 19 ശനിയാഴ്ച രാവിലെ 10 മണിക്ക്, അരീക്കോട് സുല്ലമുസ്സലാം ആർട്സ് &amp; സയൻസ് കോളേജിൽ നടക്കുന്ന</p>
+      <div class="wel">KATF സംസ്ഥാന അറബിക് സെമിനാറിലേക്ക് സ്വാഗതം</div>
       <p class="wa" lang="ar" dir="rtl">أهلاً وسهلاً</p>
       <div class="who" id="who"></div>
       <button class="ghost" id="again" type="button">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
@@ -447,7 +447,7 @@ function flash(id){const f=$(id);f.classList.add("bad");clearTimeout(f._t);f._t=
 const nm=$("nm"),sc=$("sc"),ph=$("ph");
 capsOnly(nm,"fNm",/[^A-Z. ]/g);
 capsOnly(sc,"fSc",/[^A-Z0-9 .,&()\/'-]/g);
-ph.addEventListener("input",()=>{ph.value=ph.value.replace(/\D/g,"").slice(0,10);$("fPh").classList.remove("bad")});
+ph.addEventListener("input",()=>{ph.value=ph.value.replace(/\D/g,"").slice(0,10);const f=$("fPh");f.classList.remove("bad");f.querySelector(".err").textContent="ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക"});
 $("sb").addEventListener("change",()=>$("fSb").classList.remove("bad"));
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3800)}
@@ -478,7 +478,7 @@ $("frm").addEventListener("submit",async ev=>{
   try{
     const r=await api({action:"register",...data});
     if(r.ok)showDone(data);
-    else if(r.error==="dup"){toast("ഈ ഫോൺ നമ്പറിൽ നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്");showDone(data)}
+    else if(r.error==="dup"){const f=$("fPh"),e=f.querySelector(".err");e.textContent="ഈ ഫോൺ നമ്പറിൽ നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. ഒരു നമ്പറിൽ ഒരു തവണ മാത്രമേ രജിസ്റ്റർ ചെയ്യാൻ കഴിയൂ.";f.classList.add("bad");ph.focus();toast("ഈ ഫോൺ നമ്പറിൽ നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്")}
     else if(r.error==="closed"){isOpen=false;view("closed")}
     else toast("വിവരങ്ങൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക");
   }catch(e){toast("രജിസ്ട്രേഷൻ സേവ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.")}
